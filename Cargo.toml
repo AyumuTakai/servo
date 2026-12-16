@@ -212,14 +212,15 @@ realfft = "3.5.0"
 regex = "1.12"
 resvg = "0.48.1"
 rsa = "=0.10.0-rc.18"
-rusqlite = { version = "0.38", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 rustc-demangle = "0.1"
 rustc-hash = "2.1.2"
 rustls = { version = "0.23", default-features = false, features = ["logging", "std", "tls12"] }
 rustls-pki-types = "1.14"
 rustls-platform-verifier = "0.7.0"
 sea-query = { version = "1.0.1", default-features = false, features = ["backend-sqlite", "derive"] }
-sea-query-rusqlite = "0.8.0"
+# 竟成OS のフォーク:sea-query-rusqlite 0.8 は rusqlite 0.38 に固定なので、0.44 に合わせた写しを使う(third_party/sea-query-rusqlite)。
+sea-query-rusqlite = { path = "third_party/sea-query-rusqlite" }
 selectors = { version = "0.41" }
 serde = "1.0.228"
 serde_bytes = "0.11"

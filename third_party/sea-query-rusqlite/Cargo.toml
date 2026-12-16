@@ -1,0 +1,33 @@
+# sea-query-rusqlite 0.8.0(MIT OR Apache-2.0。https://github.com/SeaQL/sea-query)の写し。
+# 竟成OS のフォークで、rusqlite を 0.38 から 0.44 に上げるため(上流の 0.8.0 は rusqlite 0.38 に固定)。中身は 0.8.0 のまま。
+[package]
+name = "sea-query-rusqlite"
+version = "0.8.0"
+edition = "2024"
+rust-version = "1.88.0"
+description = "Binder traits for connecting sea-query with Rusqlite"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SeaQL/sea-query"
+publish = false
+
+[lib]
+name = "sea_query_rusqlite"
+path = "src/lib.rs"
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["fallible_uint"] }
+sea-query = { version = "1.0.0", default-features = false }
+
+[features]
+postgres-array = ["sea-query/postgres-array"]
+postgres-vector = ["sea-query/postgres-vector"]
+sea-orm = []
+with-bigdecimal = ["sea-query/with-bigdecimal"]
+with-chrono = ["rusqlite/chrono", "sea-query/with-chrono"]
+with-ipnetwork = ["sea-query/with-ipnetwork"]
+with-jiff = ["rusqlite/jiff", "sea-query/with-jiff"]
+with-json = ["rusqlite/serde_json", "sea-query/with-json"]
+with-mac_address = ["sea-query/with-mac_address"]
+with-rust_decimal = ["sea-query/with-rust_decimal"]
+with-time = ["rusqlite/time", "sea-query/with-time"]
+with-uuid = ["rusqlite/uuid", "sea-query/with-uuid"]
